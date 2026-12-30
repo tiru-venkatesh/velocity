@@ -21,12 +21,12 @@ export function road(camera,root,parts,engine,wake){
  })
  wheels.set(model,list)
  }
- function spin(){
+ function spin(metres=distance,turning=active){
  collect(root);collect(root.userData.motion)
- const rot=new T.Matrix4().makeRotationX(distance/.33)
+ const rot=new T.Matrix4().makeRotationX(metres/.33)
  for(const list of wheels.values())for(const {o,c,orig,inv,local,auto} of list){
- o.matrixAutoUpdate=active?false:auto
- if(active){
+ o.matrixAutoUpdate=turning?false:auto
+ if(turning){
  o.matrix.makeTranslation(-c.x,-c.y,-c.z).multiply(orig).premultiply(rot)
  o.matrix.setPosition(new T.Vector3().setFromMatrixPosition(o.matrix).add(c))
  o.matrix.premultiply(inv)
@@ -160,5 +160,5 @@ export function road(camera,root,parts,engine,wake){
  }
  return aim
  }
- return {get active(){return active},get lights(){return lights},tick}
+ return {roll(m){spin(m,m!=null)},get active(){return active},get lights(){return lights},tick}
 }

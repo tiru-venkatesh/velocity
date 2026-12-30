@@ -153,3 +153,25 @@ html:has(.racing){overflow:hidden}
  #pedals{right:3%;width:auto}
  #pedals button{padding:8px 12px}
 }
+
+.colours{display:flex;align-items:center;gap:16px}
+#nextPaint{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff42;background:#151517cc;border-radius:30px;padding:0 12px;height:36px;font-size:12px;font-weight:700;transition:background .2s,border-color .2s}
+#nextPaint[hidden]{display:none}
+#nextPaint span{color:#ff6148;font:18px Arial}
+#nextPaint:hover,#nextPaint.rolling{border-color:#ff5c46;background:#361813}
+#nextPaint.rolling span{animation:rollArrow .68s ease infinite}
+@keyframes rollArrow{50%{transform:translateX(3px)}}
+#shade{margin-bottom:5px}
+@media(max-width:1060px){
+ .colours{gap:12px}#paint{gap:10px}#paint button{width:21px}
+ #nextPaint{padding:0 9px;font-size:11px;height:34px;gap:4px}
+}
+@media(max-width:390px){#paint button{width:20px}#paint{gap:9px}#film{gap:6px}}
+@media(max-width:365px){#film span{display:none}#film:after{content:none}}
+@media(max-height:600px) and (orientation:landscape){
+ #paint{position:static;flex-direction:row;gap:8px}
+ #paint button{width:16px}nav button{padding:5px}
+}
+@media(max-height:600px) and (max-width:650px) and (orientation:landscape){
+ .colours{flex-direction:column;gap:9px}#nextPaint{height:28px}
+}

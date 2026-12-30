@@ -53,6 +53,7 @@ export function tour(wake,paint,config){
    document.body.classList.toggle('playing',playing)
    film.querySelector('span').textContent=playing?'Pause tour':p>6.98?'Replay':'Play tour'
    film.setAttribute('aria-pressed',playing)
+   film.setAttribute('aria-label',film.querySelector('span').textContent)
    $('#pause').textContent=playing?'Ⅱ Pause tour':'▶ Play tour'
  }
  function stop(){

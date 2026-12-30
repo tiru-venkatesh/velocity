@@ -1,3 +1,4 @@
+import {swaps} from './swap'
 import {road} from './road'
 import {quality} from './quality'
 import {tour} from './tour'
@@ -53,12 +54,14 @@ async function launch(){
  if(steer)led.position.copy(steer).add(V(-.28,.08,-.17))
  let focus=0,passenger=0
  const mobile=()=>innerWidth/innerHeight<1
+ let swap
  function selectPaint(i){
+ swap?.selected(i)
  if(!parts.body)return
  $('#shade').textContent=['Rosso Corsa','Bianco Italia','Giallo Modena','Blu Tour de France','Nero Daytona'][i]||config.paint[i][0]
  color.set(config.paint[i][1]);[...$('#paint').children].forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});dirty=3
  }
- if(parts.body)config.paint.forEach(([name,hex],i)=>{const b=document.createElement('button');b.title=name;b.ariaLabel=name;b.style.backgroundColor=hex;b.onclick=()=>{story.manual();selectPaint(i)};$('#paint').append(b)})
+ if(parts.body)config.paint.forEach(([name,hex],i)=>{const b=document.createElement('button');b.title=name;b.ariaLabel=name;b.style.backgroundColor=hex;b.onclick=()=>{story.manual();swap.request(i)};$('#paint').append(b)})
  selectPaint(0)
  let dx=0,dy=0,pan=0,tilt=0,lastIndex=-1,inside=false
  const story=tour(()=>dirty=3,selectPaint,config)
@@ -80,6 +83,17 @@ async function launch(){
  canvas.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.shiftKey)return;e.preventDefault();zoom=clamp(zoom*Math.exp((e.deltaY||e.deltaX)*.003),.55,1.55);dirty=3},{passive:false})
  canvas.ondblclick=()=>{if(!run.active)choose(0)}
  const run=road(camera,root,parts,engine,()=>dirty=3)
+ const next=$('#nextPaint')
+ next.hidden=!parts.body
+ swap=swaps(next,run,engine,i=>{
+ selectPaint(i)
+ paint.forEach(m=>m.color.copy(color))
+ },()=>dirty=3,config.paint.length)
+ next.onclick=()=>{story.manual();swap.request()}
+ for(const event of ['pointerdown','click','keydown'])window.addEventListener(event,e=>{
+ if(!e.target.closest?.('#nextPaint,#paint'))swap.cancel()
+ },true)
+ window.addEventListener('wheel',swap.cancel,{passive:true})
  const resolution=quality(renderer,low,resize,()=>dirty=3)
  $('progress').value=92
  const mix=T.MathUtils.lerp,smooth=(v,a,b)=>T.MathUtils.smoothstep(v,a,b)
@@ -95,7 +109,7 @@ async function launch(){
  return
  }
  const {p,index,moving,playing,pose}=story.tick(dt)
- if(moving||playing)reset()
+ if(moving||playing){swap.cancel();reset()}
  const [heading,elevation,range,detail,entry]=pose
  step=win&&steer?entry:0;close=wheel?detail:0
  if(inside!==(step>.92)){
@@ -145,6 +159,7 @@ async function launch(){
  for(const m of lamps)m.emissiveIntensity=5*smooth(age,.22,.93)*(1+1.5*smooth(p,.45,.98)*(1-smooth(p,1,1.6)))
  paint.forEach(m=>m.color.lerp(color,k))
  if(playing&&close===0&&step===0)eye.y+=.045*Math.sin(p*4)
+ fov=swap.tick(dt,eye,target,fov,aspect)
  camera.position.copy(eye);camera.lookAt(target);camera.fov=fov;camera.updateProjectionMatrix();draw(target,step>.55, !renderer&&step===0&&close<.12&&dirty>0&&age>1.4&&camera.position.lengthSq()>9)
  if(first){
  $('#loader').remove();document.body.classList.add('ready');first=false
