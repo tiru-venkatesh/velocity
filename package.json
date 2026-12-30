@@ -1,1 +1,1 @@
-{"name":"velocity-studio","private":true,"type":"module","scripts":{"build":"esbuild src/main.js --bundle --minify --outfile=dist/velocity.js","start":"python3 -m http.server 8080 -d dist"},"dependencies":{"three":"0.160.0"},"devDependencies":{"esbuild":"0.25.0"}}
+{"name":"velocity-studio","private":true,"type":"module","scripts":{"build":"esbuild src/studio.js --bundle --minify --outfile=dist/studio.js","start":"python3 -m http.server 8080 -d dist"},"dependencies":{"three":"0.160.0"},"devDependencies":{"esbuild":"0.25.0"}}

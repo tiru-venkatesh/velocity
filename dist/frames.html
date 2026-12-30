@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0a0a"><title>VELOCITY / LaFerrari · Frame review</title>
+<style>
+@font-face{font-family:wide;src:url(face.woff2)}
+@font-face{font-family:race;src:url(display.woff2)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#ff4933;--bg:#0b0b0c;--line:#ffffff21}
+body{margin:0;background:var(--bg);color:#faf9f6;font:14px wide,Arial,sans-serif}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{background:none;padding:0;border:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{width:min(91%,1760px);margin:auto}
+header,footer,.title,.row,.actions,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:clamp(60px,8.1vh,96px);border-bottom:1px solid var(--line)}
+.brand{font:24px race;letter-spacing:2px;gap:10px}
+.brand svg{height:20px;fill:var(--accent)}
+small,.code,footer{font:600 10px/1.45 monospace;letter-spacing:1.7px;text-transform:uppercase;color:#9d9da1}
+.code{color:#dbdadd}
+.title{padding:clamp(19px,3.4vh,65px) 0;align-items:end}
+h1{font:clamp(56px,8.7vh,135px)/.94 race;letter-spacing:-.03em;margin:0}
+h1:after{content:'';display:inline-block;width:.13em;height:.13em;margin-left:.04em;transform:skew(-12deg);background:var(--accent)}
+.eyebrow{display:block;margin:0 0 10px 3px;color:var(--accent)}
+nav{background:#161617;border-radius:30px;padding:4px;border:1px solid #ffffff1a;gap:3px}
+nav button{font-size:12px;padding:10px 18px;border-radius:24px;color:#acacaf;transition:.2s}
+nav button[aria-pressed=true]{background:#f9f6f4;color:#111}
+nav button:hover:not([aria-pressed=true]){color:white}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.2vw,28px)}
+figure{min-width:0;margin:0}
+.frame{display:block;position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;cursor:zoom-in;border-radius:5px;outline:1px solid var(--line)}
+.frame img,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .42s ease,scale .65s ease}
+.old{opacity:0}
+.before .old{opacity:1}
+.frame:hover img{scale:1.035}
+.expand{position:absolute;right:14px;top:14px;width:33px;height:33px;display:grid;place-items:center;border:1px solid #ffffff45;border-radius:50%;background:#0004;font-size:17px;transition:.23s}
+.frame:hover .expand{background:#fff;color:#171717}
+figcaption{padding:17px 0 9px}
+figcaption span{display:flex;align-items:center;gap:11px;font-size:clamp(14px,1.15vw,22px)}
+figcaption b{font:12px monospace;color:var(--accent)}
+figcaption small{letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:20px 0 24px;margin-top:2.5vh;text-transform:none;letter-spacing:.4px;font-size:11px;font-weight:400}
+footer a:hover{color:#fff}
+dialog{position:fixed;inset:0;padding:0;border:0;max-height:none;max-width:none;width:100vw;height:100dvh;background:#090909f7}
+dialog::backdrop{background:black}
+dialog[open]{display:grid;place-items:center}
+body:has(dialog[open]){overflow:hidden}
+.stage{aspect-ratio:9/16;height:min(99dvh,177vw);position:relative;touch-action:pan-y}
+#largeName,.actions,.exit,.skip{position:absolute;z-index:3}
+#largeName{top:32px;left:4vw;font:32px race;text-shadow:0 2px 12px black}
+.exit,.skip,.save{height:46px;width:46px;border:1px solid #fff4;border-radius:50%;background:#191818bb;display:grid;place-items:center;color:white;font:22px Arial}
+.exit{top:26px;right:4vw}
+.skip{top:48%}#back{left:4vw}#ahead{right:4vw}
+.exit:hover,.skip:hover,.save:hover{background:var(--accent)}
+.actions{bottom:28px;left:4vw}
+#mobile{display:none}
+@media(max-width:950px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+.wrap{width:90%}
+.brand{font-size:18px}.brand svg{height:16px}.code,small{font-size:9px;letter-spacing:1px}
+.title{display:block;padding:22px 0 17px}h1{font-size:54px}
+.title nav{margin-top:18px;width:max-content}nav button{font-size:11px;padding:8px 16px}
+#grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5.55%;padding:1px 5.55%;scroll-padding-left:5%;scrollbar-width:none;gap:13px}
+figure{flex:0 0 min(79vw,33dvh);scroll-snap-align:start}
+#mobile{display:flex;justify-content:center;gap:6px;padding:7px}
+#mobile button{width:25px;height:16px;border-bottom:2px solid #525252}
+#mobile button.active{border-color:var(--accent)}
+figcaption{padding-top:11px}footer{font-size:10px;flex-wrap:wrap;gap:5px}
+.actions{left:50%;transform:translateX(-50%);bottom:12px;gap:7px}
+.exit,.skip,.save{width:36px;height:36px;font-size:17px}
+#largeName{font-size:25px;top:20px}.exit{top:16px}
+.skip{top:auto;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg viewBox="0 0 56 32"><path d="M0 1h12l10 19L41 1h14L24 31h-7zM17 1h17L23 12z"/></svg>VELOCITY</div><a href="./">3D Studio ↗</a></header>
+<main><section class="title"><div><small class="eyebrow">Frame review &nbsp; / &nbsp; 02</small><h1>LaFerrari</h1></div><nav aria-label="Compare frames"></nav></section>
+<div id="grid"></div><div id="mobile"></div></main>
+<footer><span>1080 × 1920 &nbsp; / &nbsp; 9:16 &nbsp; / &nbsp; 04 frames</span><span><a href="https://sketchfab.com/3d-models/ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48" target="_blank" rel="noopener">3D model by SC ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Materials and dashboard adapted</span></footer>
+</div>
+<dialog aria-label="Frame viewer"><div class="stage"></div><div id="largeName"></div><button class="exit" aria-label="Close">×</button><button class="skip" id="back" aria-label="Previous frame">←</button><button class="skip" id="ahead" aria-label="Next frame">→</button><div class="actions"><nav aria-label="Compare enlarged frames"></nav><a class="save" download aria-label="Download frame" title="Download frame">↓</a></div></dialog>
+<script>
+const list=[['front','Front','35 mm'],['side','Side','35 mm'],['wheel','Wheel','85 mm'],['cockpit','Cockpit','29 mm']]
+const $=s=>document.querySelector(s),dialog=$('dialog'),grid=$('#grid')
+let at=0,old=false
+function pair(i){
+ const [id,label]=list[i]
+ return '<img src="'+id+'.webp" alt="LaFerrari '+label+'"><img class="old" src="old-'+id+'.webp" alt="">'
+}
+function select(v){
+ old=v;document.body.classList.toggle('before',v)
+ document.querySelectorAll('nav').forEach(n=>Array.from(n.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(!old))))
+ $('.save').href=(old?'old-':'')+list[at][0]+'.webp'
+}
+function focusShot(i){
+ at=(i+4)%4;$('.stage').innerHTML=pair(at);$('#largeName').textContent='0'+(at+1)+'  /  '+list[at][1]
+ select(old);if(!dialog.open)dialog.showModal()
+}
+for(const n of document.querySelectorAll('nav')){
+ n.innerHTML='<button>Original</button><button>Revised</button>'
+ n.firstChild.onclick=()=>select(true);n.lastChild.onclick=()=>select(false)
+}
+list.forEach(([id,label,lens],i)=>{
+ const f=document.createElement('figure')
+ f.innerHTML='<button class="frame" aria-label="Enlarge '+label+'">'+pair(i)+'<span class="expand">↗</span></button><figcaption class="row"><span><b>0'+(i+1)+'</b>'+label+'</span><small>'+lens+'</small></figcaption>'
+ f.firstChild.onclick=()=>focusShot(i);grid.append(f)
+ let b=document.createElement('button');b.ariaLabel=label;b.onclick=()=>f.scrollIntoView({block:'nearest',inline:'start',behavior:'smooth'});$('#mobile').append(b)
+})
+function indicate(){let n=Math.round(grid.scrollLeft/(grid.firstChild.offsetWidth+13));[...$('#mobile').children].forEach((b,i)=>b.classList.toggle('active',i===n))}
+grid.onscroll=indicate;indicate()
+$('.exit').onclick=()=>dialog.close();$('#back').onclick=()=>focusShot(at-1);$('#ahead').onclick=()=>focusShot(at+1)
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+addEventListener('keydown',e=>{if(dialog.open&&['ArrowRight','ArrowLeft'].includes(e.key))focusShot(at+(e.key==='ArrowRight'?1:-1));if(e.key==='c')select(!old)})
+let x;$('.stage').onpointerdown=e=>{x=e.clientX;e.target.setPointerCapture(e.pointerId)}
+$('.stage').onpointerup=e=>{if(Math.abs(e.clientX-x)>40)focusShot(at+(e.clientX<x?1:-1))}
+select(false)
+</script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiru Venkatesh — Portfolio | VELOCITY</title>
+<style>
+@font-face{font-family:Manrope;src:url(body.woff2);font-display:swap}
+@font-face{font-family:Race;src:url(display.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1440px;padding:0 6vw 48px;background:#09090a;color:#fafafa;font:16px/1.65 Manrope,sans-serif}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#ff7867}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+header,footer{padding:25px 0}
+header a:first-child{font:italic 24px Race,sans-serif;letter-spacing:2px}
+b,small{color:#ff5641}
+main{display:grid;grid-template-columns:1.55fr 1fr;gap:6vw;align-items:start;padding:5vh 0 6vh}
+small{font-size:11px;letter-spacing:2.5px;text-transform:uppercase}
+h1,h2{font:italic clamp(64px,8vw,130px)/.92 Race,sans-serif;text-transform:uppercase;margin:22px 0}
+h2{font-size:34px;margin:0 0 10px}
+p{margin:0;color:#bfbfc5;max-width:56ch}
+.intro{font-size:clamp(17px,1.4vw,22px);color:#eee;margin-bottom:42px}
+article,header,footer{border-top:1px solid #ffffff26}
+header{border-top:none;border-bottom:1px solid #ffffff26}
+article{display:grid;grid-template-columns:46px auto;padding:26px 0}
+article b{font-size:12px;padding-top:5px}
+figure{margin:0;position:sticky;top:4vh;background:#121214;overflow:hidden;border-radius:16px}
+img{display:block;width:100%;height:min(80vh,66vw);object-fit:cover}
+figcaption{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#000e);padding:60px 24px 24px;font-size:14px}
+@media(max-width:760px){main{display:flex;flex-direction:column;padding:32px 0}figure{width:100%;position:relative;top:auto}img{height:95vw}nav{gap:14px}article{grid-template-columns:34px auto}header{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){main{animation:show .55s ease-out}@keyframes show{from{opacity:0;transform:translateY(15px)}}}
+</style>
+</head>
+<body>
+<header><a href="./"><b>V</b> VELOCITY</a><a href="./">← Back to the studio</a></header>
+<main>
+<section>
+<small>Portfolio &nbsp; / &nbsp; @lockintiru</small>
+<h1>Tiru<br>Venkatesh</h1>
+<p class="intro">I’m an AI engineer and the founder of OPAI. I build tools for students, experiment with 3D interfaces and share the process on @lockintiru.</p>
+<article><b>01</b><div><h2><a href="./">Velocity ↗</a></h2>
+<p>What if a website felt like a video game? I built VELOCITY around that question. One scroll takes you from the LaFerrari’s headlights to the driver’s seat. Once you’re inside, start the engine and watch the tachometer respond as you rev.</p></div></article>
+<article><b>02</b><div><h2><a href="https://opai.live/">OPAI ↗</a></h2>
+<p>As a computer science student, I often switch between coursework, side projects and internship applications. I started OPAI to bring those tasks together. Students can use it to study with an AI assistant, refine a résumé and track applications.</p></div></article>
+<article><b>03</b><div><h2><a href="https://www.instagram.com/lockintiru/">@lockintiru ↗</a></h2>
+<p>I make short tech reels about the details behind my builds. In VELOCITY, look for the glide through the driver’s window, when the camera settles behind the wheel and the gauges come alive.</p></div></article>
+</section>
+<figure><img src="front.webp" alt="LaFerrari from the front"><figcaption><a href="frames.html">Explore the VELOCITY gallery ↗</a></figcaption></figure>
+</main>
+<footer>Tiru Venkatesh<nav><a href="https://tiru-venkatesh.github.io/">Personal site ↗</a><a href="https://github.com/tiru-venkatesh">GitHub ↗</a></nav></footer>
+</body></html>

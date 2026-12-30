@@ -23,8 +23,32 @@ window.VELOCITY = {
     }
   },
   paint:[['Graphite','#383e46'],['Ember','#e34b20'],['Glacier','#dadad5'],['Atlantic','#154471'],['Juniper','#1e5646']],
-  specs:[
-    ['Top speed',342,'km/h'],['0–100 km/h',2.7,'s'],['Power',780,'hp'],
-    ['Torque',810,'Nm'],['Weight',1460,'kg'],['Drivetrain','AWD','']
-  ]
+  price:{value:'₹7 crore',label:'Illustrative concept price'},
+  raceQuotes:{
+    1:'Five lights. One heartbeat.',
+    2:'Slow hands make fast laps.',
+    3:'Let them learn your taillights.',
+    5:'Pick a colour they’ll remember.',
+    7:'The clock stops. The chase doesn’t.'
+  },
+  profile:{
+    name:'Tiru Venkatesh',
+    rows:[
+      ['Role','AI Engineer'],
+      ['Founder','OPAI','https://opai.live/'],
+      ['Tech reels','@lockintiru','https://www.instagram.com/lockintiru/'],
+      ['Degree','B.Tech · Computer Science'],
+      ['College','JNTU Narasaraopeta'],
+      ['Focus','AI agents & computer vision'],
+      ['GitHub','tiru-venkatesh','https://github.com/tiru-venkatesh']
+    ]
+  }
 }
+const car=window.VELOCITY.model
+car.file='car.glb'
+car.rotation=[0,180,0]
+Object.assign(car.parts,{wheels:['tread*'],lights:['Headlight_*'],rear:['tail_lights','run_lights'],aero:['rear_black_something','Carbon_fiber'],leather:['Material.009','Interior_2.001'],metal:['rim.*','chrome*']})
+window.VELOCITY.paint=[['Rosso','#c20c08'],['Bianco','#e1ded7'],['Giallo','#ffad00'],['Blu','#1558bb'],['Nero','#252731']]
+car.lite='lite.glb'
+car.details='details.bin'
+car.motion='motion.glb'

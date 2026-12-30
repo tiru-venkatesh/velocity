@@ -1,37 +1,40 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VELOCITY — Concept 01</title>
-<meta name="theme-color" content="#0b0c0e">
-<link rel="preload" href="look/front.webp" as="image"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="night.css"><script defer src="config.js"></script><script defer src="velocity.js"></script>
-</head><body>
-<main>
-<header>
-<button id="home" aria-label="Velocity home"><svg viewBox="0 0 56 32" fill="currentColor"><path d="M0 1h12l10 19L41 1h14L24 31h-7zM17 1h17L23 12z"/></svg>VELOCITY</button>
-<nav aria-label="Chapters"></nav>
-<div class="tools"><button id="sound" aria-label="Turn sound on" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
-<button id="specButton" title="Concept specs" aria-label="View concept specs"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/><path stroke-width="4" d="M8 4v4m8 2v4m-9 2v4"/></svg></button></div>
-</header>
-<section id="studio" aria-label="Interactive vehicle. Drag horizontally to orbit.">
-<div class="back"><p id="eyebrow">V–01 &nbsp; &nbsp; CONCEPT</p>
-<svg viewBox="0 0 1000 166" role="img" aria-label="Velocity"><defs><linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#f6f6f5"/><stop offset=".98" stop-color="#717479"/></linearGradient></defs>
-<text x="495" y="148" text-anchor="middle" textLength="958" lengthAdjust="spacingAndGlyphs" fill="url(#chrome)">VELOCITY</text></svg></div>
-<div class="fog"></div><div id="flare"></div><div id="dim"></div>
-<div id="views"><button id="switch" aria-label="Change presentation mode"></button></div><div id="pins"></div>
-<div id="feature"></div>
-<button id="report"><b></b><span>Model coming soon</span><em>ⓘ</em></button>
-<div id="actions"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELOCITY — LaFerrari 3D</title><link rel="stylesheet" href="studio.css"><script src="config.js"></script><script defer src="studio.js"></script></head>
+<body>
+<div id="halo"></div>
+<header><strong><svg viewBox="0 0 56 32"><path d="M0 1h12l10 19L41 1h14L24 31h-7zM17 1h17L23 12z"/></svg> VELOCITY</strong>
+<div class="tools">
+<a href="portfolio.html" title="Tiru Venkatesh · Portfolio" aria-label="Portfolio" class="folio"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>Portfolio</span></a>
+<a href="frames.html" title="View gallery" aria-label="Gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5 19 5-5 3 2 4-5 4 4"/></svg><span>Gallery</span></a>
+<button id="quality" aria-label="Render quality Auto">Auto</button>
+<button id="sound" aria-label="Toggle sound">Sound off</button>
+<button id="data">About me <svg viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></header>
+<main><small>FERRARI / 3D STUDIO</small><h1>LaFerrari</h1></main>
+<canvas aria-label="3D Ferrari. Scroll to explore, drag to rotate, pinch or Shift and scroll to zoom."></canvas>
+<canvas id="asphalt" aria-hidden="true"></canvas><canvas id="flare" aria-hidden="true"></canvas>
+<button id="race">Road mode <i>»</i></button>
+<div id="track">
+<button id="garage">← Studio</button>
+<div id="speedo"><small id="gear"></small><div><b id="speed">0</b> KM/H</div><div id="revs"></div></div>
+<div id="pedals"><button id="beams" aria-pressed="true">Lights</button><button id="angle">Chase cam</button><button id="brake">Hold brake</button><button id="boost" aria-pressed="false">Turbo »</button></div>
+</div>
+<div id="loader">Preparing studio<progress max="100" value="2"></progress></div>
+<section>
+<div class="finish"><span id="shade">Rosso Corsa</span><div id="paint"></div></div>
+<nav aria-label="Camera">
+<button><svg viewBox="0 0 32 22"><ellipse cx="16" cy="11" rx="14" ry="6" stroke-dasharray="29 9 31 0"/><path d="m12 14 4 3-4 3"/><circle cx="16" cy="10" r="2"/></svg>Orbit</button>
+<button><svg viewBox="0 0 32 22"><path d="m3 11 4-6q9-2 18 0l4 6v6H3zM3 10h26M5 13l5 1m17-1-5 1M4 17v2m24-2v2"/></svg>Front</button>
+<button><svg viewBox="0 0 32 22"><path d="M2 15v-3l7-2 6-4q6-1 10 3l5 1v5h-3m-6 0H11m-6 0H2M10 10h14"/><circle cx="8" cy="15" r="3"/><circle cx="24" cy="15" r="3"/></svg>Side</button>
+<button><svg viewBox="0 0 32 22"><circle cx="16" cy="11" r="9"/><circle cx="16" cy="11" r="6.5"/><path d="M16 5v6l6-1m-12 0 6 1-4 5m4-5 4 5"/></svg>Wheel</button>
+<button><svg viewBox="0 0 32 22"><circle cx="16" cy="11" r="9"/><circle cx="16" cy="11" r="2"/><path d="M7 10q9-4 18 0m-18 1q7 1 8 9m2 0q1-8 8-9"/></svg>Cockpit</button></nav>
+<button id="film"><i></i><span>Play tour</span></button>
 </section>
-<section id="lower">
-<div class="caption"><div class="small"><strong id="num">01</strong> / 05</div><h1>Ignition</h1></div>
-<button id="rev" aria-label="Hold to rev" title="Hold to rev · Space bar">
-<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="rim"/><circle id="rpm" cx="50" cy="50" r="46" pathLength="100"/><path d="M30 57a21 21 0 0 1 40 0M35 43l4 4m11-10v6m15 0-4 4"/><g id="needle"><path d="M50 59V41"/><circle cx="50" cy="59" r="2"/></g></svg><span>Hold to rev</span></button>
-<button id="next"><svg viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></svg><span>Scroll to explore</span></button>
-<button id="metrics" aria-label="Open all concept specs"></button>
-</section>
-<footer><span>@lockintiru</span><div id="track"></div><div class="arrows"><button aria-label="Previous chapter" id="prev">←</button><button aria-label="Next chapter" id="forward">→</button></div></footer>
-</main>
-<dialog><button id="close" aria-label="Close">×</button><label>VELOCITY &nbsp; / &nbsp; V–01</label><h2></h2><div id="content"></div></dialog>
-<div id="loading"><h2>VELOCITY</h2><progress max="100" value="2"></progress><p>Preparing studio</p></div>
-<noscript>Enable JavaScript to explore VELOCITY.</noscript>
+<footer><button id="scene" aria-label="Next chapter"></button><div id="rail" aria-label="Tour chapters"></div><button id="hint">Scroll to explore</button></footer>
+<div id="spec"></div>
+<aside><button id="pause">Ⅱ Pause tour</button>
+<div id="seats"><button class="active">Driver</button><button>Gauges</button><button>Passenger</button></div>
+<button id="again">Finale ↓</button><div id="drive">
+<div id="tele"><span><b id="readout">0</b> RPM</span><div id="bar"></div><button id="mode" aria-label="Change drive mode">Sport</button><button id="ambient" title="Change cabin lighting" aria-label="Change cabin lighting">Light</button></div>
+<div id="keys"><button id="leave">↖ Exit</button><button id="left" aria-label="Steer left">←</button><button id="right" aria-label="Steer right">→</button><button id="ignition">Start</button><button id="rev" disabled>Hold to rev</button></div>
+</div></aside>
+<dialog aria-labelledby="creator"><button id="close" aria-label="Close">×</button><small>Behind VELOCITY</small><h2 id="creator"></h2><article></article><a class="portfolioLink" href="portfolio.html">View my portfolio →</a><p></p><div class="credit">@LOCKINTIRU <output id="pixels"></output><br><a href="frames.html">Model by SC · CC BY 4.0 ↗</a></div></dialog>
 </body></html>
